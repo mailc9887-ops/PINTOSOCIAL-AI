@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PINTO SOCIAL AI 360</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#040705;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.10);--g:#2bff88;--g2:#0f7a41;--t:#f3f6f1;--m:#8c9a90;--warn:#ffb547;--bad:#ff6b6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(43,255,136,.13),transparent 60%),var(--bg);color:var(--t);font:400 15px/1.55 "Bricolage Grotesque",system-ui,sans-serif;min-height:100vh}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav{padding:22px 14px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(14px)}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em;padding:0 10px 18px}.logo b{color:var(--g)}
+nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;color:var(--m);font-weight:600}
+nav button:hover{color:var(--t);background:var(--panel)}nav button.on{color:#04110a;background:var(--g)}
+nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+main{padding:30px clamp(16px,4vw,44px);max-width:1100px;width:100%}
+h1{font-size:clamp(28px,4.5vw,44px);letter-spacing:-.03em;line-height:1.05;margin:0 0 6px;font-weight:800}
+h2{font-size:18px;margin:0 0 10px}p.sub{color:var(--m);margin:0 0 24px;max-width:62ch}
+.view{display:none}.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(12px);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi small{color:var(--m)}.kpi div{font-size:28px;font-weight:800;color:var(--g)}.kpi div.na{color:#3d4a41}
+label{display:block;color:var(--m);font-size:13px;margin:12px 0 4px}
+input,select,textarea{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--line);color:var(--t);border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:96px;resize:vertical}
+.btn{all:unset;cursor:pointer;background:var(--g);color:#04110a;font-weight:700;padding:10px 16px;border-radius:10px;display:inline-block;margin:12px 8px 0 0}
+.btn.ghost{background:transparent;color:var(--t);border:1px solid var(--line)}.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 180px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--m)}
+.tag.ok{color:var(--g);border-color:var(--g2)}.tag.warn{color:var(--warn);border-color:#6b4a14}.tag.bad{color:var(--bad);border-color:#6b2a2a}
+.acc{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.acc:last-child{border:0}
+.note{border-left:3px solid var(--g);padding:8px 12px;color:var(--m);background:rgba(43,255,136,.05);border-radius:0 10px 10px 0;font-size:14px}
+pre{background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.45;color:#cfe;white-space:pre}
+.score{font-size:54px;font-weight:800;color:var(--g);line-height:1}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0d1a12;border:1px solid var(--g2);padding:10px 16px;border-radius:12px;display:none;z-index:30;max-width:90vw}
+.wrap-x{overflow-x:auto}
+@media(max-width:780px){.app{display:block}nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;overflow-x:auto;border-right:0;border-top:1px solid var(--line);background:rgba(4,7,5,.92);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:20;gap:2px}.logo{display:none}nav button{white-space:nowrap;padding:9px 11px;font-size:13px}main{padding-bottom:96px}}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:in .25s ease}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav" aria-label="Navigation principale">
+<div class="logo">PINTO <b>SOCIAL</b> AI 360</div>
+<button data-v="dash" class="on">Tableau de bord</button>
+<button data-v="acc">Comptes</button>
+<button data-v="pub">Publier</button>
+<button data-v="viral">Viral Booster</button>
+<button data-v="com">Commentaires</button>
+<button data-v="studio">Studio vidéo</button>
+<button data-v="inst">Installation</button>
+</nav>
+<main>
+
+<section class="view on" id="dash">
+<h1>Tableau de bord</h1>
+<p class="sub">Les chiffres s’affichent uniquement quand un compte est réellement connecté et que l’API du réseau a répondu. Rien n’est simulé.</p>
+<button class="btn" id="sync" style="margin-top:0">Synchroniser les statistiques</button>
+<p class="note" id="syncnote" style="display:none;margin:12px 0"></p>
+<div class="grid" id="kpis" style="margin-top:16px"></div>
+<div class="card"><h2>Performances</h2><div id="chart"><p class="note">Aucune donnée pour l’instant. Connectez un compte dans l’onglet Comptes, puis lancez la synchronisation (Edge Function <code>sync-stats</code>).</p></div></div>
+<div class="card"><h2>Publications les plus performantes</h2><div id="top"><p class="note">Disponible après une synchronisation.</p></div></div>
+<div class="card"><h2>Publications programmées</h2><div id="queue"></div></div>
+</section>
+
+<section class="view" id="acc">
+<h1>Comptes</h1>
+<p class="sub">La connexion se fait par OAuth officiel via vos Edge Functions Supabase. Les jetons restent côté serveur, jamais dans cette page.</p>
+<div class="card" id="accounts"></div>
+<div class="card"><h2>Session</h2><p class="note" id="authst"></p><div class="row" id="authform"><div><label for="aem">Email</label><input id="aem" type="email" autocomplete="username"></div><div><label for="apw">Mot de passe</label><input id="apw" type="password" autocomplete="current-password"></div></div><button class="btn" id="alogin">Se connecter</button><button class="btn ghost" id="asignup">Créer un compte</button><button class="btn ghost" id="alogout" style="display:none">Se déconnecter</button></div>
+<div class="card"><h2>Connexion Supabase</h2>
+<div class="row"><div><label for="sbu">URL du projet</label><input id="sbu" placeholder="https://xxxx.supabase.co"></div><div><label for="sbk">Clé anon (publique)</label><input id="sbk" placeholder="eyJ..."></div></div>
+<button class="btn" id="savesb">Enregistrer</button><button class="btn ghost" id="testsb">Tester la connexion</button>
+<p class="note" style="margin-top:14px">Ne collez jamais la clé service_role ici. Les clés Gemini, OpenRouter, Meta, TikTok et Google se placent dans les secrets des Edge Functions.</p></div>
+</section>
+
+<section class="view" id="pub">
+<h1>Publier et programmer</h1>
+<p class="sub">Les brouillons sont enregistrés dans ce navigateur. Une publication n’est marquée « publiée » que si l’Edge Function renvoie la confirmation du réseau.</p>
+<div class="card">
+<label for="ptitle">Titre / accroche</label><input id="ptitle" maxlength="150">
+<label for="pdesc">Description</label><textarea id="pdesc"></textarea>
+<label for="ptags">Hashtags</label><input id="ptags" placeholder="#senegal #agritech">
+<div class="row"><div><label>Réseaux</label><select id="pnet" multiple size="4"><option>TikTok</option><option>YouTube</option><option>Instagram</option><option>Facebook</option></select></div>
+<div><label for="pdate">Date et heure</label><input id="pdate" type="datetime-local"><label for="pfile">Média</label><input id="pfile" type="file" accept="video/*,image/*"></div></div>
+<button class="btn" id="psave">Programmer le brouillon</button><button class="btn ghost" id="ppub">Publier maintenant</button>
+</div></section>
+
+<section class="view" id="viral">
+<h1>IA Viral Booster</h1>
+<p class="sub">Analysez une accroche avec le score local, puis demandez des idées à l’IA (Gemini, OpenRouter ou Ollama via votre Edge Function).</p>
+<div class="card">
+<label for="vh">Titre ou accroche des 3 premières secondes</label><input id="vh" placeholder="Ex. : Cette poudre noire sauve vos rizières du sel">
+<label for="vt">Hashtags</label><input id="vt">
+<button class="btn" id="vscore">Calculer le score</button>
+<div id="vout" style="margin-top:16px"></div>
+</div>
+<div class="card"><h2>Idées, titres et hashtags par IA</h2>
+<div class="row"><div><label for="vtopic">Sujet</label><input id="vtopic" placeholder="Ex. : reboisement à Kaolack"></div>
+<div><label for="vnet">Réseau</label><select id="vnet"><option>TikTok</option><option>YouTube</option><option>Instagram</option><option>Facebook</option></select></div>
+<div><label for="vlang">Langue</label><select id="vlang"><option value="fr">Français</option><option value="wo">Wolof</option></select></div></div>
+<button class="btn" id="vai">Générer</button><pre id="vai-out" style="display:none"></pre></div>
+</section>
+
+<section class="view" id="com">
+<h1>Community Manager IA</h1>
+<p class="sub">Trois modes : automatique, validation humaine, manuel. Les réponses ne sont jamais répétitives et rien ne part sans API confirmée.</p>
+<div class="card"><label for="cmode">Mode</label>
+<select id="cmode"><option value="auto">Automatique</option><option value="valid">Validation humaine</option><option value="manuel">Manuel</option></select>
+<label for="ctext">Tester un commentaire</label><textarea id="ctext" placeholder="Collez un commentaire reçu"></textarea>
+<button class="btn" id="cclass">Analyser</button><button class="btn ghost" id="creply">Proposer une réponse IA</button>
+<div id="cout" style="margin-top:14px"></div></div>
+</section>
+
+<section class="view" id="studio">
+<h1>Studio de création vidéo</h1>
+<p class="sub">Scripts, voix off, sous-titres et formats verticaux/horizontaux. Le script est généré par IA ; le rendu vidéo passe par votre service de génération branché sur une Edge Function.</p>
+<div class="card"><label for="sidea">Idée de vidéo</label><textarea id="sidea"></textarea>
+<div class="row"><div><label for="sfmt">Format</label><select id="sfmt"><option>TikTok 9:16</option><option>Reels 9:16</option><option>YouTube Shorts 9:16</option><option>YouTube 16:9</option></select></div>
+<div><label for="sdur">Durée (secondes)</label><input id="sdur" type="number" value="45" min="10" max="600"></div></div>
+<button class="btn" id="sgo">Générer le script</button><pre id="sout" style="display:none"></pre></div>
+</section>
+
+<section class="view" id="inst">
+<h1>Installation</h1>
+<p class="sub">Architecture : cette page (front) → Supabase (auth, base, stockage) → Edge Functions (OAuth, API réseaux, IA).</p>
+<div class="card"><h2>1. Base de données (SQL Editor)</h2><pre id="sql"></pre><button class="btn ghost" id="cpsql">Copier le SQL</button></div>
+<div class="card"><h2>2. Edge Functions à déployer</h2>
+<pre>oauth-start / oauth-callback   connexion Meta, TikTok, Google (jetons chiffrés)
+sync-stats                      lit les statistiques via les API officielles
+publish                         publie ; renvoie l’identifiant réel du réseau
+comments-sync / comments-reply  lecture et réponse aux commentaires
+ai-generate                     Gemini → OpenRouter → Ollama (repli auto)</pre>
+<pre>supabase secrets set GEMINI_API_KEY=... OPENROUTER_API_KEY=... \
+ META_APP_SECRET=... TIKTOK_CLIENT_SECRET=... GOOGLE_CLIENT_SECRET=...
+supabase functions deploy ai-generate publish sync-stats</pre></div>
+<div class="card"><h2>3. Prérequis API</h2><p class="note">Meta Graph API et TikTok Content Posting API exigent une app validée (revue d’autorisations). YouTube Data API v3 demande un projet Google Cloud avec consentement OAuth. Tant que ce n’est pas fait, l’interface affiche « non connecté ».</p></div>
+</section>
+
+</main></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));window.scrollTo(0,0)});
+const NETS=['TikTok','YouTube','Instagram','Facebook'];
+const SB_DEFAULT={url:'https://lckhhbwfmucrzpanvllg.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxja2hoYndmbXVjcnpwYW52bGxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NjE1OTYsImV4cCI6MjExMTQzNzU5Nn0.Qkv-pi8LH7C-fhIMY7tRIl7khMQDMdElEPSRMpDfg48'};
+let cfg=store.get('p360cfg',null),drafts=store.get('p360drafts',[]);if(!cfg||!cfg.url||!cfg.key)cfg=SB_DEFAULT;
+$('#sbu').value=cfg.url;$('#sbk').value=cfg.key;
+const ready=()=>/^https:\/\/.+\.supabase\.co$/.test(cfg.url)&&cfg.key.length>20;
+$('#savesb').onclick=()=>{cfg={url:$('#sbu').value.trim().replace(/\/$/,''),key:$('#sbk').value.trim()};store.set('p360cfg',cfg);toast('Configuration enregistrée');render()};
+$('#testsb').onclick=async()=>{if(!ready())return toast('URL ou clé invalide');try{const r=await fetch(cfg.url+'/rest/v1/',{headers:{apikey:cfg.key}});toast(r.ok?'Supabase répond (HTTP '+r.status+')':'Échec : HTTP '+r.status)}catch(e){toast('Connexion impossible : '+e.message)}};
+let stats=null;let connected={};let sess=store.get('p360sess',null);
+const pick=j=>({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:j.user?.email,uid:j.user?.id});
+function setSess(s){sess=s;store.set('p360sess',s);authUI()}
+function authUI(){const on=!!sess;$('#authst').textContent=on?'Connecté : '+(sess.email||''):'Non connecté. Les fonctions serveur exigent une session.';$('#authform').style.display=on?'none':'';$('#alogin').style.display=on?'none':'';$('#asignup').style.display=on?'none':'';$('#alogout').style.display=on?'':'none'}
+async function token(){if(!sess)throw new Error('Connectez-vous d’abord (onglet Comptes).');
+ if(Date.now()/1000>sess.expires_at-60){const r=await fetch(cfg.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key},body:JSON.stringify({refresh_token:sess.refresh_token})});const j=await r.json().catch(()=>({}));if(!r.ok){setSess(null);throw new Error('Session expirée, reconnectez-vous.')}const o=pick(j);o.email=o.email||sess.email;o.uid=o.uid||sess.uid;setSess(o)}
+ return sess.access_token}
+async function auth(kind){if(!ready())return toast('Configurez Supabase d’abord');const email=$('#aem').value.trim(),password=$('#apw').value;
+ if(!email||password.length<6)return toast('Email et mot de passe (6 caractères min.)');
+ try{const r=await fetch(cfg.url+(kind==='login'?'/auth/v1/token?grant_type=password':'/auth/v1/signup'),{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key},body:JSON.stringify({email,password})});const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error_description||j.msg||'Échec HTTP '+r.status);
+  if(!j.access_token)return toast('Compte créé : confirmez votre email, puis connectez-vous.');
+  setSess(pick(j));toast('Connecté');loadAccounts()}catch(e){toast(e.message)}}
+$('#alogin').onclick=()=>auth('login');$('#asignup').onclick=()=>auth('signup');$('#alogout').onclick=()=>{setSess(null);connected={};render()};
+async function loadAccounts(){if(!ready()||!sess)return;try{const t=await token();const r=await fetch(cfg.url+'/rest/v1/social_accounts?select=network,handle',{headers:{apikey:cfg.key,Authorization:'Bearer '+t}});if(!r.ok)return;connected={};(await r.json()).forEach(a=>connected[a.network]=String(a.handle).split('|')[0]);render()}catch(e){}}
+async function uploadMedia(file){const t=await token(),path=sess.uid+'/'+Date.now()+'-'+file.name.replace(/[^\w.-]/g,'_'),h={apikey:cfg.key,Authorization:'Bearer '+t};
+ const u=await fetch(cfg.url+'/storage/v1/object/media/'+path,{method:'POST',headers:{...h,'Content-Type':file.type||'application/octet-stream'},body:file});
+ if(!u.ok)throw new Error('Envoi du média refusé (HTTP '+u.status+'). Vérifiez les politiques du bucket media.');
+ const s=await fetch(cfg.url+'/storage/v1/object/sign/media/'+path,{method:'POST',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})});
+ const j=await s.json().catch(()=>({}));if(!j.signedURL)throw new Error('URL signée non obtenue.');return cfg.url+'/storage/v1'+j.signedURL}
+async function api(fn,body){if(!ready())throw new Error('Supabase non configuré (onglet Comptes).');const r=await fetch(cfg.url+'/functions/v1/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key,Authorization:'Bearer '+await token()},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Edge Function '+fn+' : HTTP '+r.status));return j}
+function render(){
+ $('#kpis').innerHTML=[['Abonnés','followers'],['Vues','views'],['Likes','likes'],['Commentaires','comments'],['Partages','shares']].map(([l,k])=>{const v=stats?stats.totals[k]:null;return `<div class="kpi"><small>${l}</small><div class="${v==null?'na':''}">${v==null?'—':v.toLocaleString('fr-FR')}</div></div>`}).join('');
+ $('#accounts').innerHTML=NETS.map(n=>`<div class="acc"><div><b>${n}</b> ${connected[n]?`<span class="tag ok">connecté : ${esc(connected[n])}</span>`:'<span class="tag warn">non connecté</span>'}</div><button class="btn ghost" style="margin:0" data-c="${n}">${connected[n]?'Reconnecter':'Connecter'}</button></div>`).join('');
+ $('#queue').innerHTML=drafts.length?drafts.map((d,i)=>`<div class="acc"><div><b>${esc(d.title||'Sans titre')}</b><br><small style="color:var(--m)">${d.nets.join(', ')||'aucun réseau'} · ${d.date?new Date(d.date).toLocaleString('fr-FR'):'sans date'}</small></div><div><span class="tag ${d.status==='publié'?'ok':'warn'}">${d.status}</span> ${d.pid&&d.status!=='publié'?`<button class="btn ghost" style="margin:0 0 0 6px" data-chk="${i}">Vérifier</button>`:''}<button class="btn ghost" style="margin:0 0 0 6px" data-del="${i}">Supprimer</button></div></div>`).join(''):'<p class="note">Aucune publication programmée.</p>'}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.addEventListener('click',async e=>{const c=e.target.dataset.c,d=e.target.dataset.del;
+ if(d!==undefined){drafts.splice(+d,1);store.set('p360drafts',drafts);render()}
+ if(e.target.dataset.chk!==undefined){const i=+e.target.dataset.chk;try{const j=await api('publish-status',{publish_id:drafts[i].pid});if(j.complete){drafts[i].status='publié';toast('TikTok confirme : publié')}else toast(j.reason?'Échec TikTok : '+j.reason:'Statut TikTok : '+j.status);store.set('p360drafts',drafts);render()}catch(err){toast(err.message)}}
+ if(c){try{const j=await api('oauth-start',{network:c});if(j.url)location.href=j.url;else throw new Error('Aucune URL OAuth renvoyée')}catch(err){toast(err.message)}}});
+function draft(status){const nets=[...$('#pnet').selectedOptions].map(o=>o.value);return{title:$('#ptitle').value,desc:$('#pdesc').value,tags:$('#ptags').value,nets,date:$('#pdate').value,status}}
+$('#psave').onclick=()=>{const d=draft('brouillon');if(!d.title)return toast('Ajoutez un titre');drafts.push(d);store.set('p360drafts',drafts);render();toast('Brouillon enregistré. Il ne sera envoyé que par la fonction publish.')};
+$('#ppub').onclick=async()=>{const d=draft('envoi');if(!d.nets.length)return toast('Choisissez un réseau');try{const f=$('#pfile').files[0];if(d.nets.includes('TikTok')&&!f)throw new Error('TikTok exige une vidéo : choisissez un fichier.');if(f)d.video_url=await uploadMedia(f);const j=await api('publish',d);if(j.confirmed&&j.post_id){d.status='publié';drafts.push(d);store.set('p360drafts',drafts);render();toast('Publié (id '+j.post_id+')')}else if(j.status==='processing'){drafts.push({...d,video_url:'',status:'en traitement',pid:j.post_id});store.set('p360drafts',drafts);render();toast('TikTok a reçu la vidéo (id '+j.post_id+') : traitement en cours, pas encore publiée.')}else throw new Error('Le réseau n’a pas confirmé la publication.')}catch(err){toast(err.message)}};
+$('#vscore').onclick=()=>{const h=$('#vh').value.trim(),t=$('#vt').value.trim();if(!h)return toast('Saisissez une accroche');
+ const tags=(t.match(/#\w+/g)||[]).length,w=h.split(/\s+/).length;
+ const checks=[[w>=4&&w<=12,'Longueur de l’accroche (4 à 12 mots)',25],[/[?!]|\d|secret|pourquoi|comment|erreur|sauve/i.test(h),'Élément d’accroche (question, chiffre, promesse)',25],[tags>=3&&tags<=8,'3 à 8 hashtags',20],[h.length<=70,'Titre court (70 caractères max)',15],[/[A-ZÀ-Ý]/.test(h[0]),'Début soigné',15]];
+ const s=checks.reduce((a,c)=>a+(c[0]?c[2]:0),0);
+ $('#vout').innerHTML=`<div class="score">${s}<small style="font-size:18px;color:var(--m)">/100</small></div><div class="bar" style="margin:10px 0"><i style="width:${s}%"></i></div>`+checks.map(c=>`<div><span class="tag ${c[0]?'ok':'warn'}">${c[0]?'ok':'à revoir'}</span> ${c[1]}</div>`).join('')+'<p class="note" style="margin-top:12px">Estimation heuristique locale, sans lien avec les algorithmes des réseaux. Ce n’est pas une garantie de performance.</p>'};
+async function ai(btn,out,task,body){out.style.display='block';out.textContent='Génération…';btn.disabled=true;try{const j=await api('ai-generate',{task,...body});out.textContent=j.text||'Réponse vide.'}catch(err){out.textContent='Erreur : '+err.message}btn.disabled=false}
+$('#vai').onclick=()=>ai($('#vai'),$('#vai-out'),'viral_ideas',{topic:$('#vtopic').value,network:$('#vnet').value,lang:$('#vlang').value});
+$('#sgo').onclick=()=>ai($('#sgo'),$('#sout'),'video_script',{idea:$('#sidea').value,format:$('#sfmt').value,seconds:+$('#sdur').value});
+$('#cmode').value=store.get('p360mode','valid');$('#cmode').onchange=e=>store.set('p360mode',e.target.value);
+$('#cclass').onclick=()=>{const t=$('#ctext').value.toLowerCase();if(!t.trim())return toast('Collez un commentaire');
+ const spam=/(http|www\.|whatsapp|gagne[rz]? \d|crypto|investi|abonne-toi|follow me|dm me|bit\.ly)/.test(t),neg=/(nul|arnaque|honte|déçu|horrible|escroc|menteur|jamais)/.test(t),hum=/(remboursement|avocat|plainte|urgent|contrat|prix|commande)/.test(t),q=/\?/.test(t);
+ const r=[];if(spam)r.push('<span class="tag bad">spam ou arnaque probable : masquer ou signaler</span>');if(neg)r.push('<span class="tag warn">commentaire négatif</span>');if(hum)r.push('<span class="tag warn">intervention humaine conseillée</span>');if(q)r.push('<span class="tag ok">question : réponse utile</span>');
+ $('#cout').innerHTML=(r.join(' ')||'<span class="tag ok">commentaire neutre ou positif</span>')+'<p class="note" style="margin-top:10px">Détection par règles locales. Le mode “'+$('#cmode').selectedOptions[0].text+'” décide de l’envoi.</p>'};
+$('#creply').onclick=async()=>{const o=$('#cout');o.textContent='Génération…';try{const j=await api('comments-reply',{comment:$('#ctext').value,mode:$('#cmode').value,lang:'auto'});o.innerHTML='<pre style="white-space:pre-wrap">'+esc(j.text||'')+'</pre>'}catch(err){o.textContent='Erreur : '+err.message}};
+const SQL=`create table profiles(id uuid primary key references auth.users on delete cascade, role text default 'user');
+create table social_accounts(id uuid primary key default gen_random_uuid(), user_id uuid references auth.users, network text, handle text, status text default 'connected', created_at timestamptz default now());
+create table posts(id uuid primary key default gen_random_uuid(), user_id uuid references auth.users, account_id uuid references social_accounts, title text, description text, hashtags text, media_path text, scheduled_at timestamptz, status text default 'draft', network_post_id text, error text);
+create table stats_daily(account_id uuid references social_accounts, day date, followers int, views int, likes int, comments int, shares int, primary key(account_id,day));
+create table comments(id uuid primary key default gen_random_uuid(), account_id uuid references social_accounts, network_comment_id text, body text, label text, reply text, reply_status text default 'pending');
+create table activity_log(id bigserial primary key, user_id uuid, action text, detail jsonb, at timestamptz default now());
+-- les jetons OAuth vont dans une table accessible uniquement au service_role
+create table oauth_tokens(account_id uuid primary key references social_accounts, token_enc text, refresh_enc text, expires_at timestamptz);
+alter table profiles enable row level security; alter table social_accounts enable row level security; alter table posts enable row level security;
+alter table stats_daily enable row level security; alter table comments enable row level security; alter table activity_log enable row level security; alter table oauth_tokens enable row level security;
+create policy own_accounts on social_accounts for all using (user_id=auth.uid());
+create policy own_posts on posts for all using (user_id=auth.uid());
+create policy own_stats on stats_daily for select using (account_id in (select id from social_accounts where user_id=auth.uid()));
+create policy own_comments on comments for all using (account_id in (select id from social_accounts where user_id=auth.uid()));
+create policy own_log on activity_log for select using (user_id=auth.uid());
+insert into storage.buckets(id,name,public) values('media','media',false);
+create policy media_insert on storage.objects for insert to authenticated with check (bucket_id='media' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy media_select on storage.objects for select to authenticated using (bucket_id='media' and (storage.foldername(name))[1]=auth.uid()::text);`;
+$('#sql').textContent=SQL;$('#cpsql').onclick=()=>{navigator.clipboard?.writeText(SQL).then(()=>toast('SQL copié'),()=>toast('Copie impossible'))};
+function renderTop(top){$('#top').innerHTML=top&&top.length?'<div class="wrap-x">'+top.map((p,i)=>`<div class="acc"><div><b>${i+1}. ${esc(p.title)}</b><br><small style="color:var(--m)">${p.network}</small></div><div><small style="color:var(--m)">${p.views==null?'':p.views.toLocaleString('fr-FR')+' vues · '}${p.likes} likes · ${p.comments} comm. · ${p.shares} partages</small></div></div>`).join('')+'</div>':'<p class="note">Aucune publication renvoyée par les API.</p>'}
+async function history(){try{const t=await token();const r=await fetch(cfg.url+'/rest/v1/stats_daily?select=day,followers&order=day.asc&limit=600',{headers:{apikey:cfg.key,Authorization:'Bearer '+t}});if(!r.ok)return;const by={};(await r.json()).forEach(x=>{if(x.followers!=null)by[x.day]=(by[x.day]||0)+x.followers});const days=Object.keys(by).sort();if(!days.length)return;const v=days.map(d=>by[d]);
+ let h='';if(days.length<2){h='<p class="note">Une seule mesure ('+days[0]+') : la courbe d’évolution et les variations quotidienne, hebdomadaire et mensuelle apparaissent dès la synchronisation suivante, un autre jour.</p>'}else{const mn=Math.min(...v),mx=Math.max(...v),W=640,H=180,pts=v.map((y,i)=>[20+i*(W-40)/(v.length-1),H-20-(mx===mn?0.5:(y-mn)/(mx-mn))*(H-40)]);const ago=n=>{const t=new Date(days[days.length-1]);t.setDate(t.getDate()-n);const k=days.filter(d=>d<=t.toISOString().slice(0,10)).pop();return k?v[v.length-1]-by[k]:null};const fm=x=>x==null?'—':(x>0?'+':'')+x;
+ h=`<div class="wrap-x"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:420px" role="img" aria-label="Abonnés au fil des jours"><polyline fill="none" stroke="#2bff88" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#2bff88"/>`).join('')}<text x="20" y="14" fill="#8c9a90" font-size="11">${mx.toLocaleString('fr-FR')}</text><text x="20" y="${H-4}" fill="#8c9a90" font-size="11">${days[0]} → ${days[days.length-1]}</text></svg></div><p class="note">Abonnés : ${fm(ago(1))} sur 1 jour · ${fm(ago(7))} sur 7 jours · ${fm(ago(30))} sur 30 jours (selon l’historique disponible).</p>`}
+ $('#chart').innerHTML=h}catch(e){}}
+$('#sync').onclick=async()=>{const n=$('#syncnote');n.style.display='block';n.textContent='Synchronisation…';$('#sync').disabled=true;try{const j=await api('sync-stats',{});stats=j;render();renderTop(j.top);n.textContent=(j.errors&&j.errors.length?'Avertissements : '+j.errors.join(' | ')+' — ':'')+'Synchronisé le '+new Date().toLocaleString('fr-FR')+'. TikTok : vues, likes, commentaires et partages portent sur les 20 dernières vidéos. « — » = non fourni par l’API.';history()}catch(e){n.textContent='Erreur : '+e.message}$('#sync').disabled=false};
+render();authUI();loadAccounts();history();
+(()=>{const q=new URLSearchParams(location.search);if(q.get('oauth')){toast(q.get('oauth')==='ok'?q.get('m')+' connecté':'Connexion refusée : '+q.get('m'));loadAccounts()}})();
+</script>
+</body>
+</html>
